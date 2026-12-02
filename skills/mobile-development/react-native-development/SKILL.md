@@ -1,6 +1,7 @@
 ---
 name: react-native-development
-description: Core engineering conventions for building React Native applications with TypeScript. Use when creating or modifying React Native components, hooks, screens, navigation, data-fetching layers, styling, internationalization, tests, or preparing changes for commit. Covers project structure, component/hook placement, TypeScript standards, performance patterns, centralized locators and screen names, API hook patterns, i18n key formatting, unit testing with coverage gates, and the pre-commit quality workflow (lint, typecheck, test, snapshots, conventional commits). Trigger terms: React Native, TypeScript component, custom hook, navigation screen, react-query hook, unistyles theme, testID locator, unit test coverage, conventional commit.
+description: >-
+  Core engineering conventions for building React Native applications with TypeScript. Use when creating or modifying React Native components, hooks, screens, navigation, data-fetching layers, styling, internationalization, tests, or preparing changes for commit. Covers project structure, component/hook placement, TypeScript standards, performance patterns, centralized locators and screen names, API hook patterns, i18n key formatting, unit testing with coverage gates, and the pre-commit quality workflow (lint, typecheck, test, snapshots, conventional commits). Trigger terms: React Native, TypeScript component, custom hook, navigation screen, react-query hook, unistyles theme, testID locator, unit test coverage, conventional commit.
 metadata:
   tags: react-native, typescript, react, testing, conventions, best-practices
 ---

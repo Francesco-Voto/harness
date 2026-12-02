@@ -1,6 +1,8 @@
 // Each entry is an upstream repo plus the skills to vendor into skills/<category>/<name>.
 // `branch` defaults to the repo's default branch, `path` to skills/<name>.
 // `exclude` lists path prefixes (relative to the skill) to leave out, e.g. nested plugin copies.
+// Skills missing from this list are maintained by hand and never touched by the sync:
+// react-frontend-development, react-native-development.
 export default [
   {
     repo: 'github/awesome-copilot',
@@ -161,10 +163,6 @@ export default [
   },
   {
     repo: 'ilteoood/harness',
-    skills: [
-      { name: 'localhost-run', path: 'skills/core/localhost-run', category: 'core' },
-      { name: 'react-frontend-development', path: 'skills/web-development/react-frontend-development', category: 'web-development' },
-      { name: 'react-native-development', path: 'skills/mobile-development/react-native-development', category: 'mobile-development' },
-    ],
+    skills: [{ name: 'localhost-run', path: 'skills/core/localhost-run', category: 'core' }],
   },
 ];
