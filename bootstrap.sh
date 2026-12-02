@@ -33,3 +33,4 @@ fi
 
 if command -v copilot > /dev/null; then "$root/agents/copilot-cli.sh"; fi
 if command -v claude > /dev/null; then "$root/agents/claude-code.sh"; fi
+if command -v pi > /dev/null; then "$root/agents/pi.sh"; fi

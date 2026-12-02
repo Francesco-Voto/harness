@@ -34,6 +34,7 @@ Requirements: macOS, Homebrew, Node 22+, Xcode. Android Studio and the Android S
 ### `core/`
 - [github/awesome-copilot](https://github.com/github/awesome-copilot): `codeql`, `commit-message-storyteller`, `conventional-commit`, `dependabot`, `git-commit`, `git-flow-branch-creator`, `github-issues`, `github-release`
 - [github/gh-stack](https://github.com/github/gh-stack): `gh-stack`
+- [upstash/context7](https://github.com/upstash/context7): `context7-mcp`, uses the `context7` MCP server from `config/mcp-servers.json`
 - [ilteoood/harness](https://github.com/ilteoood/harness): `localhost-run`
 
 ### `plan/`
@@ -42,6 +43,8 @@ Requirements: macOS, Homebrew, Node 22+, Xcode. Android Studio and the Android S
 
 ### `development/`
 - [mattpocock/skills](https://github.com/mattpocock/skills): `implement`, `implement-spec`
+- [Thinkscape/agent-thermos](https://github.com/Thinkscape/agent-thermos): `thermos`, bug/security and code quality self-review. It is invoked explicitly (`disable-model-invocation`), and falls back to its bundled rubrics where the named review subagents do not exist.
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): `ponytail-review`, correctness and over-engineering review
 
 ### `ios-development/` (Swift, SwiftUI, Xcode)
 - [AvdLee/SwiftUI-Agent-Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill): `swiftui-expert-skill`, includes Liquid Glass and latest API references
@@ -84,17 +87,18 @@ Declared in `config/` and applied by `agents/*.sh`.
 
 | Tool | Role | Copilot CLI | Claude Code | pi |
 | --- | --- | --- | --- | --- |
-| `xcrun mcpbridge` | Apple's Xcode MCP bridge: previews, diagnostics, docs. Enable *Settings → Intelligence → Allow External Agents to Use Xcode Tools*. | MCP | MCP + `xcode` plugin | `pi mcp add` |
-| [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) | Headless build, test and simulator control (formerly XcodeBuildMCP). | MCP | MCP | `pi mcp add` |
-| [mobile-mcp](https://github.com/mobile-next/mobile-mcp) | Drives Android and iOS devices, emulators and simulators. | MCP | MCP | `pi mcp add` |
-| [Kotlin docs MCP](https://mcp.kotlinlang.org/mcp) | Official Kotlin documentation. | MCP | MCP | `pi mcp add` |
+| `xcrun mcpbridge` | Apple's Xcode MCP bridge: previews, diagnostics, docs. Enable *Settings → Intelligence → Allow External Agents to Use Xcode Tools*. | MCP | MCP + `xcode` plugin | MCP |
+| [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) | Headless build, test and simulator control (formerly XcodeBuildMCP). | MCP | MCP | MCP |
+| [mobile-mcp](https://github.com/mobile-next/mobile-mcp) | Drives Android and iOS devices, emulators and simulators. | MCP | MCP | MCP |
+| [Kotlin docs MCP](https://mcp.kotlinlang.org/mcp) | Official Kotlin documentation. | MCP | MCP | MCP |
+| [Context7](https://github.com/upstash/context7) | Up-to-date library documentation. Works without an API key at lower rate limits: to use a key, add an `Authorization: Bearer` header to the `context7` server in each agent, never in this repo. | MCP | MCP | MCP |
 | SourceKit-LSP | Swift code intelligence, bundled with Xcode. | `lsp-config.json` | `swift-lsp` plugin | - |
 | [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp) | Kotlin code intelligence (JetBrains, alpha, Android Gradle support is experimental). | `lsp-config.json` | `kotlin-lsp` plugin | - |
 | [Android CLI](https://developer.android.com/tools/agents/android-cli) | SDK, emulator, run, layout and Compose preview. Installed by `bootstrap.sh`. | CLI | CLI | CLI |
 | [Maestro](https://github.com/mobile-dev-inc/Maestro) | Durable end to end flows on both platforms. `maestro mcp` exposes it as MCP if wanted. | CLI | CLI | CLI |
 | SwiftLint, SwiftFormat, ktlint, detekt | Lint and format. | CLI | CLI | CLI |
 
-For pi, add the servers in `config/mcp-servers.json` with its built-in `pi mcp add`.
+The `agents/*.sh` scripts add every server in `config/mcp-servers.json` with each agent's own CLI (`claude mcp add-json`, `pi mcp add`) or config file (Copilot CLI). Skills need no per-agent step: they are installed once in `~/.agents/skills`.
 
 ## Evaluated, not included
 
