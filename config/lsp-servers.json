@@ -1,0 +1,18 @@
+{
+  "lspServers": {
+    "swift": {
+      "command": "sourcekit-lsp",
+      "fileExtensions": {
+        ".swift": "swift"
+      }
+    },
+    "kotlin": {
+      "command": "kotlin-lsp",
+      "args": ["--stdio"],
+      "fileExtensions": {
+        ".kt": "kotlin",
+        ".kts": "kotlin"
+      }
+    }
+  }
+}
