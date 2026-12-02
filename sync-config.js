@@ -24,6 +24,18 @@ export default [
     ],
   },
   {
+    repo: 'Thinkscape/agent-thermos',
+    skills: [{ name: 'thermos', path: 'packages/codex-thermos/skills/thermos', exclude: ['agents/'], category: 'development' }],
+  },
+  {
+    repo: 'DietrichGebert/ponytail',
+    skills: [{ name: 'ponytail-review', category: 'development' }],
+  },
+  {
+    repo: 'upstash/context7',
+    skills: [{ name: 'context7-mcp', category: 'core' }],
+  },
+  {
     repo: 'github/gh-stack',
     skills: [{ name: 'gh-stack', category: 'core' }],
   },
