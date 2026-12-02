@@ -115,7 +115,7 @@ export default [
   },
   {
     repo: 'twostraws/Swift-Testing-Agent-Skill',
-    skills: [{ name: 'swift-testing-pro', path: 'swift-testing-pro', exclude: ['skills/'], category: 'ios-development' }],
+    skills: [{ name: 'swift-testing-pro', path: 'swift-testing-pro', exclude: ['skills/', '.claude-plugin/'], category: 'ios-development' }],
   },
   {
     repo: 'twostraws/SwiftData-Agent-Skill',
