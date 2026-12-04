@@ -1,0 +1,26 @@
+{
+  "packages": [
+    "npm:pi-wakatime",
+    "npm:@upstash/context7-pi",
+    "npm:pi-mcp-adapter",
+    "npm:pi-hermes-memory",
+    "npm:pi-lens",
+    "npm:@narumitw/pi-plan-mode",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@quintinshaw/pi-dynamic-workflows",
+    "npm:pi-web-access",
+    "npm:pi-intercom",
+    "npm:pi-goal-x",
+    "npm:pi-simplify",
+    "npm:@dietrichgebert/ponytail",
+    "npm:pi-hashline-edit-pro",
+    "npm:pi-btw",
+    "npm:pi-keep-going",
+    "npm:opencode-zen-oauth",
+    "npm:billion-context",
+    "npm:pi-free",
+    "npm:@thinkscape/pi-thermos",
+    "git:github.com/jgrumboe/pi-github-copilot-auto"
+  ]
+}
