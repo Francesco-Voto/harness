@@ -1,5 +1,5 @@
 {
-  "name": "toolbox",
+  "name": "harness",
   "private": true,
   "type": "module",
   "description": "Personal AI agent harness: skill catalog, sync tooling and machine provisioning.",
