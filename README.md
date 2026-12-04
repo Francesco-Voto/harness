@@ -14,7 +14,7 @@ Started from [ilteoood/harness](https://github.com/ilteoood/harness) and extende
 | `Brewfile` | Command line tools: GitHub CLI, SwiftLint, SwiftFormat, ktlint, detekt, Maestro, MobileBuildMCP, kotlin-lsp. |
 | `bootstrap.sh` | Provisions the machine and installs the skills for every agent. Idempotent. |
 | `agents/` | Per-agent setup run by `bootstrap.sh` when the agent CLI is present. |
-| `config/` | MCP servers and LSP servers shared by all agents. |
+| `config/` | MCP servers and LSP servers shared by all agents, and pi packages (`pi-packages.json`). |
 | `AGENTS.md`, `CLAUDE.md` | House rules for agents. `CLAUDE.md` imports `AGENTS.md`. |
 
 ## Usage
@@ -22,7 +22,7 @@ Started from [ilteoood/harness](https://github.com/ilteoood/harness) and extende
 ```sh
 npm run sync          # refresh every skill from upstream (needs `gh auth login`)
 
-./bootstrap.sh        # install tools, skills, MCP and LSP servers
+./bootstrap.sh        # install tools, skills, MCP and LSP servers, pi packages
 ```
 
 Skills are installed globally with [`skills`](https://skills.sh) for `github-copilot`, `claude-code` and `pi`. Copilot CLI and pi read `~/.agents/skills`, Claude Code gets symlinks.
@@ -99,3 +99,32 @@ Declared in `config/` and applied by `agents/*.sh`.
 | SwiftLint, SwiftFormat, ktlint, detekt | Lint and format. | CLI | CLI | CLI |
 
 The `agents/*.sh` scripts add every server in `config/mcp-servers.json` with each agent's own CLI (`claude mcp add-json`, `pi mcp add`) or config file (Copilot CLI). Skills need no per-agent step: they are installed once in `~/.agents/skills`.
+
+## pi packages
+
+Declared in `config/pi-packages.json`, taken from [ilteoood/harness](https://github.com/ilteoood/harness) (`pi-agent.sh`). `agents/pi.sh` installs the ones missing from `pi list`, then runs `pi update --extensions`. Packages run with full user permissions: review a new one before adding it.
+
+| Package | Purpose |
+| --- | --- |
+| `pi-wakatime` | WakaTime time tracking. |
+| `@upstash/context7-pi` | Context7 `resolve-library-id` and `query-docs` tools. |
+| `pi-mcp-adapter` | MCP adapter. |
+| `pi-hermes-memory` | Persistent memory, session search and secret scanning. |
+| `pi-lens` | Live LSP, linter, formatter and type-check feedback. |
+| `@narumitw/pi-plan-mode` | Read-only `/plan` mode. |
+| `@juicesharp/rpiv-ask-user-question` | Structured questions to the user with typed options. |
+| `@juicesharp/rpiv-todo` | Todo list overlay that survives `/reload` and compaction. |
+| `@quintinshaw/pi-dynamic-workflows` | Subagent fan-out workflows, `/workflows` and `/deep-research`. |
+| `pi-web-access` | Web search, URL fetching, repo cloning, PDF and video extraction. |
+| `pi-intercom` | 1:1 messaging between pi sessions on the same machine. |
+| `pi-goal-x` | `/goal` planning with persistent progress and a completion auditor. |
+| `pi-simplify` | Review of recently changed code for clarity and consistency. |
+| `@dietrichgebert/ponytail` | "Lazy senior dev" mode: write less code. |
+| `pi-hashline-edit-pro` | Hash-anchored read, edit and grep tools with persistent undo. |
+| `pi-btw` | `/btw` side conversations. |
+| `pi-keep-going` | `/kg` scheduling and auto-resume after usage limits. |
+| `opencode-zen-oauth` | OpenCode Zen provider. |
+| `billion-context` | Context compression for long sessions. |
+| `pi-free` | Free model providers. |
+| `@thinkscape/pi-thermos` | Thermos review plugin. |
+| [jgrumboe/pi-github-copilot-auto](https://github.com/jgrumboe/pi-github-copilot-auto) | GitHub Copilot Auto model provider. |
