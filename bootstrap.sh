@@ -3,7 +3,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")" && pwd)"
 agents=(github-copilot claude-code pi)
-xcode_skills="${XDG_CACHE_HOME:-$HOME/.cache}/toolbox/xcode-skills"
+xcode_skills="${XDG_CACHE_HOME:-$HOME/.cache}/harness/xcode-skills"
 
 for tool in brew node; do
   command -v "$tool" > /dev/null || { echo "$tool is required" >&2; exit 1; }

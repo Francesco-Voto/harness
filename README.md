@@ -1,4 +1,4 @@
-# toolbox
+# harness
 
 Personal AI agent harness: a catalog of skills (skills.sh format), the tooling that keeps them in sync, and the provisioning for a macOS machine running GitHub Copilot CLI, Claude Code and pi.
 
